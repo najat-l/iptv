@@ -43,7 +43,11 @@ CHANNELS = [
 
 
 def fetch_fresh_stream_url(raw_url):
-  user_agent = "Mozilla/5.0"
+  headers = {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:134.0) Gecko/20100101 Firefox/134.0",
+      "Referer": "https://snrtlive.ma/",
+      "Origin": "https://snrtlive.ma",
+  }
   final_stream_url = raw_url
 
   if "easybroadcast.io/events/" in raw_url:
@@ -51,7 +55,7 @@ def fetch_fresh_stream_url(raw_url):
         "easybroadcast.io/events/", "easybroadcast.io/api/events/"
     )
     try:
-      req = urllib.request.Request(api_url, headers={"User-Agent": user_agent})
+      req = urllib.request.Request(api_url, headers=headers)
       with urllib.request.urlopen(req) as resp:
         event_data = json.loads(resp.read().decode())
         stream_url = event_data.get("stream") or event_data.get(
@@ -83,9 +87,7 @@ def fetch_fresh_stream_url(raw_url):
               stream_url = f"{base_path}/corp/{channel_id}_480p/chunks_dvr.m3u8"
 
           token_api_url = f"https://token.easybroadcast.io/all?url={urllib.parse.quote(stream_url)}"
-          token_req = urllib.request.Request(
-              token_api_url, headers={"User-Agent": user_agent}
-          )
+          token_req = urllib.request.Request(token_api_url, headers=headers)
 
           with urllib.request.urlopen(token_req) as token_resp:
             token_raw = token_resp.read().decode()
@@ -107,7 +109,6 @@ def fetch_fresh_stream_url(raw_url):
       print(f"Fout bij ophalen stream voor {raw_url}: {e}")
 
   return final_stream_url
-
 
 def update_playlist():
   input_filename = "kanalen.m3u"
