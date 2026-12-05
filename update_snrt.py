@@ -57,8 +57,16 @@ CHANNELS = [
 
 def generate_snrt_m3u():
   m3u_content = "#EXTM3U\n"
-  user_agent = "Mozilla/5.0"
+  user_agent = (
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:134.0) Gecko/20100101"
+      " Firefox/134.0"
+  )
   referrer = "https://snrtlive.ma/"
+  headers = {
+      "User-Agent": user_agent,
+      "Referer": referrer,
+      "Origin": "https://snrtlive.ma",
+  }
 
   for channel in CHANNELS:
     name = channel["name"]
@@ -74,9 +82,7 @@ def generate_snrt_m3u():
           "easybroadcast.io/events/", "easybroadcast.io/api/events/"
       )
       try:
-        req = urllib.request.Request(
-            api_url, headers={"User-Agent": user_agent}
-        )
+        req = urllib.request.Request(api_url, headers=headers)
         with urllib.request.urlopen(req) as resp:
           event_data = json.loads(resp.read().decode())
           stream_url = event_data.get("stream") or event_data.get(
@@ -108,9 +114,7 @@ def generate_snrt_m3u():
                 stream_url = f"{base_path}/corp/{channel_id}_480p/chunks_dvr.m3u8"
 
             token_api_url = f"https://token.easybroadcast.io/all?url={urllib.parse.quote(stream_url)}"
-            token_req = urllib.request.Request(
-                token_api_url, headers={"User-Agent": user_agent}
-            )
+            token_req = urllib.request.Request(token_api_url, headers=headers)
 
             with urllib.request.urlopen(token_req) as token_resp:
               token_raw = token_resp.read().decode()
@@ -131,7 +135,7 @@ def generate_snrt_m3u():
       except Exception as e:
         print(f"Fout bij verwerken van {name}: {e}")
 
-    # Bouw de regels op met de juiste referrer
+    # Bouw de regels op met de juiste referrer en user-agent
     m3u_content += (
         f'#EXTINF:-1 tvg-id="{tvg_id}" tvg-logo="{logo}"'
         f' group-title="{group}" http-referrer="{referrer}"'
