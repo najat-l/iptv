@@ -54,9 +54,9 @@ https://cdn.live.easybroadcast.io/abr_corp/83_medi1tv-arabic_g90v4ec/playlist.m3
 
 # ——————————————— Islam ———————————————
 #EXTINF:-1 tvg-id="AlQuranAlKareemTV.sa" tvg-logo="https://raw.githubusercontent.com/najat-l/iptv/refs/heads/main/images/AlQuranAlKareemTV.sa.png" group-title="Religious",Al Quran Al Kareem TV
-https://www.elahmad.ru/tv/m3u8/online_live_14_tv.m3u8?id=qoran_tv&t=111111111
+https://www.elahmad.ru/tv/m3u8/online_live_14_tv.m3u8?id=qoran_tv&t=11111111
 #EXTINF:-1 tvg-id="AlSunnahAlNabawiyahTV.sa" tvg-logo="https://raw.githubusercontent.com/najat-l/iptv/refs/heads/main/images/AlSunnahAlNabawiyahTV.sa.png" group-title="Religious",Al Sunnah Al Nabawiyah TV
-https://www.elahmad.ru/tv/m3u8/online_live_14_tv.m3u8?id=sunna_tv&t=111111111
+https://www.elahmad.ru/tv/m3u8/online_live_14_tv.m3u8?id=sunna_tv&t=11111111
 #EXTINF:-1 tvg-id="MakkahTV.sa" tvg-logo="https://raw.githubusercontent.com/najat-l/iptv/refs/heads/main/images/MakkahTV.sa.png" group-title="Religious",Makkah TV
 https://media2.streambrothers.com:1936/8122/8122/playlist.m3u8
 #EXTINF:-1 tvg-id="SharjahRadioQuran.ae" tvg-logo="https://raw.githubusercontent.com/najat-l/iptv/refs/heads/main/images/SharjahRadioQuran.ae.png" group-title="Religious",Sharjah Radio Quran
